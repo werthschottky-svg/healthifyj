@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthify.AI - Intelligent School Wellness Hub</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <!-- UNIFIED EMBEDDED CSS STYLESHEET -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: linear-gradient(135deg, #f4f8fc 0%, #e5f0fa 100%) !important;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .scroll-margin {
+            scroll-margin-top: 100px;
+        }
+        .text-custom-dark {
+            color: #001a33;
+        }
+        .text-custom-blue {
+            color: #0044cc;
+        }
+        .text-custom-accent {
+            color: #0066ff;
+        }
+        .border-primary {
+            border-color: #0066ff !important;
+        }
+        .btn-outline-primary {
+            color: #0044cc;
+            border-color: #0066ff;
+        }
+        .btn-outline-primary:hover {
+            background-color: #0044cc;
+            border-color: #0044cc;
+            color: #fff;
+        }
+        .btn-custom-submit {
+            background-color: #0044cc;
+            transition: background-color 0.2s ease;
+        }
+        .btn-custom-submit:hover {
+            background-color: #0033aa;
+        }
+        .nav-link {
+            cursor: pointer;
+        }
+        .nav-link.text-custom-blue:hover {
+            color: #0066ff;
+        }
+        .footer-links a:hover {
+            color: #ffffff !important;
+        }
+        /* Floating Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 320px;
+            border-radius: 12px;
+            overflow: hidden;
+            z-index: 9999;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .chat-header {
+            background-color: #0044cc;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+        .chat-header:hover {
+            background-color: #0033aa;
+        }
+        .chat-logs::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-logs::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        /* Dynamic view switching helper */
+        .d-none-view {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- FIXED NAVBAR -->
+    <nav class="navbar navbar-expand-lg px-md-5 py-3 fixed-top bg-white shadow-sm" style="z-index: 1030;">
+      <div class="container-fluid">
+        <a class="navbar-brand text-custom-blue fw-bold d-flex align-items-center gap-2" onclick="showPage('home')">
+          <i class="bi bi-activity text-custom-accent"></i> Healthify.AI
+        </a>
+        <div class="navbar-nav ms-auto flex-row align-items-center gap-3">
+          <a id="nav-home" class="nav-link text-custom-blue border-bottom border-2 border-primary px-2" onclick="showPage('home')">Home</a>
+          <a id="nav-symptoms" class="nav-link text-secondary px-2 d-none d-md-block" onclick="showPage('home'); setTimeout(() => { window.location.hash = '#symptom-triage'; }, 50);">Symptom Checker</a>
+          <a id="nav-features" class="nav-link text-secondary px-2 d-none d-md-block" onclick="showPage('home'); setTimeout(() => { window.location.hash = '#features'; }, 50);">Key Features</a>
+          <!-- Clean multi-view action trigger -->
+          <a id="nav-about" class="nav-link text-secondary px-2 d-none d-md-block" onclick="showPage('about')">About</a>
+          <a class="btn btn-outline-primary rounded-3 px-3 py-1 text-custom-blue ms-2 border-primary-subtle" href="#">Login/Join</a>
+        </div>
+      </div>
+    </nav>
+
+
+    <!-- ==========================================================================
+         VIEW SECTION 1: MAIN HOMEPAGE DASHBOARD (NO PERSONAL CREDITS SHOWING)
+         ========================================================================== -->
+    <div id="home-view">
+        <!-- HERO & SYMPTOM CHECKER SECTION -->
+        <main class="container px-md-5 py-4" style="margin-top: 100px;">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+              <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2 rounded-pill fw-semibold">Intelligent Platform</span>
+              <h1 class="display-5 fw-bold text-custom-dark mb-3">
+                Welcome to Healthify.ai,<br>
+                <span class="text-custom-blue">your personal, smart companion for all things health and wellness!</span>
+              </h1>
+              <p class="text-secondary mb-4 fs-6">
+                Explore advanced analytical tools and heritage remedy workflows built to make comprehensive health management beautifully accessible.
+              </p>
+              
+              <!-- Search Bar -->
+              <div class="input-group p-1 bg-white border border-3 border-primary rounded-pill shadow-sm mb-4" style="max-width: 500px;">
+                <span class="input-group-text bg-transparent border-0 ps-3 text-secondary">
+                  <i class="bi bi-search"></i>
+                </span>
+                <input type="text" class="form-control border-0 shadow-none" placeholder="Search symptoms, remedies, or health topics...">
+                <button class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center p-2" type="button" style="width: 40px; height: 40px; background-color: #0066cc;">
+                  <i class="bi bi-mic-fill text-white"></i>
+                </button>
+              </div>
+            </div>
+            
+            <!-- INTERACTIVE SYMPTOM CHECKER WIDGET -->
+            <div class="col-lg-6" id="symptom-triage">
+              <div class="card p-4 border-0 shadow rounded-4 bg-white">
+                <h4 class="fw-bold text-custom-dark mb-3"><i class="bi bi-heart-pulse-fill text-danger me-2"></i>Smart Symptom Triage</h4>
+                <p class="text-muted small">Select your primary symptom below to generate an AI clinical evaluation baseline.</p>
+                
+                <div class="mb-3">
+                    <label class="form-label text-secondary small">Primary Symptom</label>
+                    <select id="symptomSelect" class="form-select shadow-none border-secondary-subtle">
+                        <option value="" selected disabled>Choose a symptom...</option>
+                        <option value="fever">High Fever & Chills</option>
+                        <option value="cough">Persistent Dry Cough</option>
+                        <option value="headache">Severe Migraine/Headache</option>
+                        <option value="stomach">Acute Stomach Cramps</option>
+                    </select>
+                </div>
+
+                <button onclick="analyzeSymptoms()" class="btn w-100 text-white fw-bold py-2 rounded-3 btn-custom-submit">
+                    <i class="bi bi-cpu me-2"></i>Run AI Diagnostics
+                </button>
+
+                <!-- Diagnostic Results Box -->
+                <div id="resultsBox" class="mt-4 p-3 rounded-3 bg-light border-start border-4 border-primary d-none">
+                    <h6 class="fw-bold text-custom-dark mb-1" id="resultTitle">Assessment Processing...</h6>
+                    <p class="small text-muted mb-2" id="resultDescription"></p>
+                    <div class="badge bg-primary-subtle text-primary p-2 rounded" id="resultTriage">Triage Level</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- KEY FEATURES GRID SECTION -->
+        <section class="container mb-5 px-md-5 scroll-margin" id="features">
+          <h4 class="fw-bold text-custom-dark mb-4 mt-2"><i class="bi bi-star-fill text-warning me-2"></i>Key Features:</h4>
+          <div class="row g-4">
+            <div class="col-md-3">
+              <div class="card h-100 p-4 border-0 shadow-sm rounded-4 bg-white">
+                <div class="fs-2 text-primary mb-2"><i class="bi bi-lightning-charge-fill text-custom-blue"></i></div>
+                <h6 class="fw-bold text-custom-dark">Smart Health Insights</h6>
+                <p class="text-muted small mb-0">Quick, AI-driven tips tailored to a student's daily routine.</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card h-100 p-4 border-0 shadow-sm rounded-4 bg-white">
+                <div class="fs-2 text-primary mb-2"><i class="bi bi-droplet-fill text-custom-blue"></i></div>
+                <h6 class="fw-bold text-custom-dark">Wellness Tracking</h6>
+                <p class="text-muted small mb-0">Simple tools to help you monitor your hydration, physical activity, and sleep.</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card h-100 p-4 border-0 shadow-sm rounded-4 bg-white">
+                <div class="fs-2 text-primary mb-2"><i class="bi bi-moon-stars-fill text-custom-blue"></i></div>
+                <h6 class="fw-bold text-custom-dark">Mindfulness Corner</h6>
+                <p class="text-muted small mb-0">Short breathing exercises and mental breaks to relieve stress and improve focus.</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card h-100 p-4 border-0 shadow-sm rounded-4 bg-white">
+                <div class="fs-2 text-primary mb-2"><i class="bi bi-people-fill text-custom-blue"></i></div>
+                <h6 class="fw-bold text-custom-dark">Healthy Habits</h6>
+                <p class="text-muted small mb-0">Fun challenges to encourage everyone in school to make better lifestyle choices together.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+
+    <!-- ==========================================================================
+         VIEW SECTION 2: DEDICATED ABOUT PAGE CONTENT (SHOWS ALL PERSONAL CREDITS)
+         ========================================================================== -->
+    <div id="about-view" class="d-none-view">
+        <main class="container px-md-5 py-5" style="margin-top: 100px; max-width: 900px;">
+            <div class="bg-white p-5 rounded-4 shadow-sm border-start border-4 border-primary mb-5">
+                
+                <!-- Founder Profile Heading Card Row -->
+                <div class="d-md-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <span class="badge bg-primary text-white mb-2 px-3 py-1 rounded-pill fw-semibold">Platform Founder Profile</span>
+                        <h2 class="fw-bold text-custom-dark">About Healthify.ai</h2>
+                        <h5 class="text-custom-blue fw-bold">Developed by Naitik Sharma</h5>
+                    </div>
+                    <div class="bg-primary-subtle text-custom-blue px-4 py-2 rounded-3 fw-bold mt-2 mt-md-0 shadow-sm border border-primary-subtle text-center">
+                        Class: 9th C
+                    </div>
+                </div>
+
+                <hr class="my-4 opacity-25">
+
+                <!-- Text Paragraph Block A -->
+                <p class="text-secondary fs-6 mb-4" style="line-height: 1.8; text-align: justify;">
+                    Welcome to Healthify.ai, your personal, smart companion for all things health and wellness! 
+                    Created by <strong>Naitik Sharma from Class 9th C</strong>, this platform is designed to make staying healthy simple, interactive, and accessible for students and teachers alike. In a world where we spend so much time at our desks and screens, Healthify.ai bridges the gap between technology and well-being.
+                </p>
+
+                <h4 class="fw-bold text-custom-dark mb-3"><i class="bi bi-patch-question-fill text-custom-accent me-2"></i>What is Healthify.ai?</h4>
+                
+                <!-- Text Paragraph Block B -->
+                <p class="text-secondary fs-6 mb-4" style="line-height: 1.8; text-align: justify;">
+                    Healthify.ai is an intelligent digital hub aimed at promoting healthier lifestyles within our school community. Whether you need a quick reminder to stretch between classes, tips for balanced nutrition, or a positive mental boost to get through exam season, this platform has you covered.
+                </p>
+
+                <!-- Core Inspiration Callout Display Block -->
+                <div class="my-5 p-4 bg-primary-subtle text-custom-dark rounded-4 shadow-sm text-center border border-primary-subtle">
+                    <i class="bi bi-quote fs-1 text-custom-accent opacity-50 d-block mb-1"></i>
+                    <p class="fs-5 fst-italic mb-3 fw-semibold px-md-4">
+                        "Your health is your greatest wealth. Let’s build a healthier, happier school community together, one smart choice at a time!"
+                    </p>
+                    <span class="small fw-bold text-custom-blue">— Naitik Sharma, Founder of Healthify.ai (9th-C)</span>
+                </div>
+
+                <button onclick="showPage('home')" class="btn btn-outline-primary rounded-3 px-4 py-2 text-custom-blue border-primary shadow-sm fw-semibold">
+                    <i class="bi bi-arrow-left me-2"></i>Return to Live Application Dashboard
+                </button>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- FLOATING AI ASSISTANT CHAT WINDOW -->
+    <div class="chat-widget shadow" id="chatWidget">
+        <div class="chat-header d-flex justify-content-between align-items-center text-white px-3 py-2" onclick="toggleChat()">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-robot"></i>
+                <span class="fw-bold small">Healthify AI Assistant</span>
+            </div>
+            <i class="bi bi-chevron-up" id="chatChevron"></i>
+        </div>
+        <div class="chat-body p-3 bg-white d-none" id="chatBody">
+            <div class="chat-logs d-flex flex-column gap-2 overflow-y-auto mb-2" id="chatLogs" style="height: 200px;">
+                <div class="msg ai-msg p-2 rounded-3 small bg-light text-secondary align-self-start" style="max-width: 85%;">
+                    Hello! I am your AI Health Assistant. Ask me about hydration, sleep, study stress, or symptoms!
+                </div>
+            </div>
+            <div class="input-group border rounded-3 overflow-hidden">
+                <input type="text" id="chatInput" class="form-control border-0 text-sm shadow-none small" style="font-size: 0.85rem;" placeholder="Ask anything...">
+                <button onclick="sendChatMessage()" class="btn btn-primary border-0 px-3" style="background-color: #0044cc;"><i class="bi bi-send-fill"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER WITH BALANCED LINK SYSTEM & SPECIFIC COPYRIGHT -->
+    <footer class="text-white py-4 mt-auto" style="background-color: #002244;">
+      <div class="container px-md-5 d-md-flex justify-content-between align-items-center">
+        <div>
+          <div class="mb-2 footer-links">
+            <a class="text-white-50 text-decoration-none me-3 small" onclick="showPage('home')">Home</a>
+            <a class="text-white-50 text-decoration-none me-3 small" onclick="showPage('home'); setTimeout(() => { window.location.hash = '#symptom-triage'; }, 50);">Symptom Checker</a>
+            <a class="text-white-50 text-decoration-none small" onclick="showPage('about')">About</a>
+          </div>
+          <p class="mb-0 text-white-50 opacity-75" style="font-size: 0.75rem;">
+            Medical disclaimer: This site is a project simulation created for illustrative educational purposes.
+          </p>
+        </div>
+        <div class="mt-3 mt-md-0 text-white-50 small text-md-end">
+          &copy; Copyright 2026 Healthify.AI | By Naitik Sharma
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SYSTEM SCRIPT CONTROLLER -->
+    <script>
+        // PAGE VIEWS MULTIPLEXER (Simulates instant page switching without loading error risks)
+        function showPage(pageId) {
+            const homeView = document.getElementById('home-view');
+            const aboutView = document.getElementById('about-view');
+            const navHome = document.getElementById('nav-home');
+            const navAbout = document.getElementById('nav-about');
+
+            if (pageId === 'home') {
+                homeView.classList.remove('d-none-view');
+                aboutView.classList.add('d-none-view');
+                
+                // Reset active styling states
+                navHome.className = "nav-link text-custom-blue border-bottom border-2 border-primary px-2";
+                navAbout.className = "nav-link text-secondary px-2 d-none d-md-block";
+                window.scrollTo(0, 0);
+            } else if (pageId === 'about') {
+                homeView.classList.add('d-none-view');
+                aboutView.classList.remove('d-none-view');
+                
+                // Swap active styling states
+                navHome.className = "nav-link text-secondary px-2";
+                navAbout.className = "nav-link text-custom-blue border-bottom border-2 border-primary px-2 d-none d-md-block";
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // SYMPTOM EVALUATION MECHANISM
+        function analyzeSymptoms() {
+            const symptom = document.getElementById('symptomSelect').value;
+            const resultsBox = document.getElementById('resultsBox');
+            const title = document.getElementById('resultTitle');
+            const desc = document.getElementById('resultDescription');
+            const triage = document.getElementById('resultTriage');
+
+            if(!symptom) {
+                alert("Please select a symptom from the dropdown first!");
+                return;
+            }
+
+            resultsBox.classList.remove('d-none');
+            
+            const databases = {
+                fever: {
+                    title: "Systemic Inflammatory Response",
+                    desc: "Likely viral baseline. Recommendation: Stay hydrated, rest, and monitor core temperature intervals.",
+                    triage: "Triage: Mild/Moderate Home Care",
+                    color: "bg-warning-subtle",
+                    textColor: "text-warning"
+                },
+                cough: {
+                    title: "Respiratory Tract Irritation",
+                    desc: "Potential upper respiratory viral lifecycle. Recommendation: Practice healthy habits, try steam inhalation therapy, and drink warm fluids.",
+                    triage: "Triage: Low Risk Routine Support",
+                    color: "bg-success-subtle",
+                    textColor: "text-success"
+                },
+                headache: {
+                    title: "Vascular/Neurological Tension",
+                    desc: "Potential migraine cluster or screen strain from spending too much time at your desk. Recommendation: Dim localized lights and rest.",
+                    triage: "Triage: Rest & Observation",
+                    color: "bg-primary-subtle",
+                    textColor: "text-primary"
+                },
+                stomach: {
+                    title: "Gastrointestinal Spasm Metric",
+                    desc: "Possible acute food vector irritation. Recommendation: Strict liquid window, monitor pain scalability closely.",
+                    triage: "Triage: Moderate Risk - Monitor Closely",
+                    color: "bg-danger-subtle",
+                    textColor: "text-danger"
+                }
+            };
+
+            const selectedData = databases[symptom];
+            title.innerText = selectedData.title;
+            desc.innerText = selectedData.desc;
+            triage.innerText = selectedData.triage;
+            
+            resultsBox.className = "mt-4 p-3 rounded-3 bg-light border-start border-4 border-primary";
+            triage.className = `badge p-2 rounded ${selectedData.color} ${selectedData.textColor}`;
+        }
+
+        // CHAT ASSISTANT LOGIC
+        function toggleChat() {
+            const body = document.getElementById('chatBody');
+            const chevron = document.getElementById('chatChevron');
+            body.classList.toggle('d-none');
+            chevron.classList.toggle('bi-chevron-up');
+            chevron.classList.toggle('bi-chevron-down');
+        }
+
+        function getRandomResponse(array) {
+            const randomIndex = Math.floor(Math.random() * array.length);
+            return array[randomIndex];
+        }
+
+        const aiBrain = {
+            welcome: [
+                "Hello! I am your smart Wellness Assistant. How can I help you improve your healthy habits today?",
+                "Hi there! Ready to build some healthy habits today? What can I help you with?",
+                "Greetings! I am here to assist with your physical and mental well-being. How are you feeling?"
+            ],
+            hydration: [
+                "Staying hydrated keeps your brain sharp! Students should aim for 8-10 glasses (about 2 liters) of water daily, especially when focusing at desks.",
+                "Did you know dehydration causes headaches and fatigue? Grab a sip of water right now to keep your focus levels high!",
+                "Water is essential for a productive school day. Try keeping a reusable water bottle at your desk and fill it up during short breaks."
+            ],
+            sleep: [
+                "As a student, your brain needs 8-10 hours of quality sleep to lock in what you learned today. Avoid phone screens 30 minutes before bed!",
+                "Feeling sleepy in class? Aim for a consistent bedtime tonight. Good sleep enhances your memory recall and mood immensely.",
+                "Your body repairs itself during deep sleep cycles. Try turning off bright room lights an hour before hitting the mattress."
+            ],
+            stress: [
+                "Exam periods can be overwhelming. Take a deep breath. Inhale for 4 seconds, hold for 7, and exhale for 8. Your school stresses do not define your potential!",
+                "Mental health matters! Remember to step away from your textbooks for 5-10 minutes every hour to stretch and rest your mind."
+            ],
+            nutrition: [
+                "Fuel your body right! Choose whole fruits, nuts, and greens over processed school canteen snacks. Consistent nutrition maximizes your energy fields.",
+                "Eating a balanced breakfast packed with protein or fiber keeps your energy steady all through morning lectures."
+            ],
+            eyes: [
+                "To beat desk fatigue, use the 20-20-20 rule: Every 20 minutes, look at an object 20 feet away for at least 20 seconds to rest your eyes.",
+                "Staring at tablet or computer monitors for too long strains eye muscles. Remember to blink frequently."
+            ],
+            exercise: [
+                "Aim for at least 60 minutes of movement daily! Even stretching between study sessions keeps blood circulating effectively.",
+                "Sitting down all day isn't great for your back posture. Stand up right now and roll your shoulders back a few times!"
+            ],
+            symptoms: [
+                "I detected clinical symptom metrics. Please select your condition configuration in our 'Smart Symptom Triage' dashboard card above for safe support guidelines.",
+                "If you are feeling unwell, check out the Symptom Triage box on the dashboard, and be sure to let a school teacher or parent know!"
+            ],
+            fallback: [
+                "I'm sorry, but I am a dedicated health and wellness AI assistant. I can't help with non-medical topics right now since my general knowledge features are still developing!",
+                "That sounds interesting, but my system modules are currently restricted to health analytics. Other domains are disabled while I remain in development!"
+            ]
+        };
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const logs = document.getElementById('chatLogs');
+            const query = input.value.trim();
+
+            if (!query) return;
+
+            const userMsg = document.createElement('div');
+            userMsg.className = "msg user-msg p-2 rounded-3 small align-self-end text-white text-end";
+            userMsg.style.backgroundColor = "#0055cc";
+            userMsg.style.maxWidth = "85%";
+            userMsg.innerText = query;
+            logs.appendChild(userMsg);
+
+            input.value = "";
+            logs.scrollTop = logs.scrollHeight;
+
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = "msg ai-msg p-2 rounded-3 small bg-light text-secondary align-self-start";
+                aiMsg.style.maxWidth = "85%";
+                
+                const cleanQuery = query.toLowerCase();
+                let responseText = "";
+
+                if (cleanQuery.includes('hello') || cleanQuery.includes('hi') || cleanQuery.includes('hey')) {
+                    responseText = getRandomResponse(aiBrain.welcome);
+                }
+                else if (cleanQuery.includes('water') || cleanQuery.includes('hydrate') || cleanQuery.includes('drinking')) {
+                    responseText = getRandomResponse(aiBrain.hydration);
+                }
+                else if (cleanQuery.includes('sleep') || cleanQuery.includes('tired') || cleanQuery.includes('night')) {
+                    responseText = getRandomResponse(aiBrain.sleep);
+                }
+                else if (cleanQuery.includes('stress') || cleanQuery.includes('exam') || cleanQuery.includes('anxious') || cleanQuery.includes('study')) {
+                    responseText = getRandomResponse(aiBrain.stress);
+                }
+                else if (cleanQuery.includes('food') || cleanQuery.includes('diet') || cleanQuery.includes('eat') || cleanQuery.includes('nutrition')) {
+                    responseText = getRandomResponse(aiBrain.nutrition);
+                }
+                else if (cleanQuery.includes('screen') || cleanQuery.includes('eye') || cleanQuery.includes('computer') || cleanQuery.includes('desk')) {
+                    responseText = getRandomResponse(aiBrain.eyes);
+                }
+                else if (cleanQuery.includes('exercise') || cleanQuery.includes('sport') || cleanQuery.includes('walk') || cleanQuery.includes('fitness')) {
+                    responseText = getRandomResponse(aiBrain.exercise);
+                }
+                else if (cleanQuery.includes('fever') || cleanQuery.includes('cough') || cleanQuery.includes('headache') || cleanQuery.includes('pain')) {
+                    responseText = getRandomResponse(aiBrain.symptoms);
+                }
+                else {
+                    responseText = getRandomResponse(aiBrain.fallback);
+                }
+
+                aiMsg.innerText = responseText;
+                logs.appendChild(aiMsg);
+                logs.scrollTop = logs.scrollHeight;
+            }, 700);
+        }
+    </script>
+</body>
+</html>

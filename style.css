@@ -1,0 +1,109 @@
+/* ==========================================================================
+   GLOBAL DESIGN TOKENS & SMOOTH SCROLLING
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(135deg, #f4f8fc 0%, #e5f0fa 100%) !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Offsets section space so headers clear the fixed navbar cleanly */
+.scroll-margin {
+    scroll-margin-top: 100px;
+}
+
+/* ==========================================================================
+   THEME COLOR SCHEME (PREMIUM MEDICAL BLUE)
+   ========================================================================== */
+.text-custom-dark {
+    color: #001a33;
+}
+
+.text-custom-blue {
+    color: #0044cc;
+}
+
+.text-custom-accent {
+    color: #0066ff;
+}
+
+.border-primary {
+    border-color: #0066ff !important;
+}
+
+/* ==========================================================================
+   BUTTONS & NAVIGATION INTERACTIONS
+   ========================================================================== */
+.btn-outline-primary {
+    color: #0044cc;
+    border-color: #0066ff;
+}
+
+.btn-outline-primary:hover {
+    background-color: #0044cc;
+    border-color: #0044cc;
+    color: #fff;
+}
+
+.btn-custom-submit {
+    background-color: #0044cc;
+    transition: background-color 0.2s ease;
+}
+
+.btn-custom-submit:hover {
+    background-color: #0033aa;
+}
+
+.nav-link {
+    cursor: pointer;
+}
+
+.nav-link.text-custom-blue:hover {
+    color: #0066ff;
+}
+
+.footer-links a:hover {
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   FLOATING BLUE CHAT WIDGET STYLING
+   ========================================================================== */
+.chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 9999;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.chat-header {
+    background-color: #0044cc;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+.chat-header:hover {
+    background-color: #0033aa;
+}
+
+.chat-logs::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chat-logs::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+/* Dynamic view switching helper */
+.d-none-view {
+    display: none !important;
+}
